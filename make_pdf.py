@@ -1,10 +1,11 @@
 """Genere le PDF imprimable A4 a partir du Markdown source (fpdf2)."""
 import io
+import sys
 
 from fpdf import FPDF
 
-SRC = 'Actualite_SESAME_juin-decembre_2026.md'
-OUT = 'Actualite_SESAME_juin-decembre_2026.pdf'
+SRC = sys.argv[1] if len(sys.argv) > 1 else 'Actualite_SESAME_juin-decembre_2026.md'
+OUT = sys.argv[2] if len(sys.argv) > 2 else 'Actualite_SESAME_juin-decembre_2026.pdf'
 
 REPL = {
     '€': ' euros', '’': "'", '‘': "'", '“': '"', '”': '"',
